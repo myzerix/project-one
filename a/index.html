@@ -83,7 +83,7 @@ a:hover>.ar,button:hover>.ar,a:hover>p>.ar{transform:translateX(5px)}
 /* 전체메뉴 화면 */
 .menu{--x:calc(var(--m) + .14rem);--y:.48rem;position:fixed;inset:0;z-index:29;display:flex;flex-direction:column;background:var(--ink);color:var(--paper);overflow:hidden;clip-path:circle(0 at var(--x) var(--y));visibility:hidden;transition:clip-path .8s var(--ease),visibility 0s .8s}
 .mopen .menu{clip-path:circle(150vmax at var(--x) var(--y));visibility:visible;transition:clip-path 1.15s var(--ease)}
-.mo{position:absolute;left:0;top:0;width:calc(660*var(--u));height:calc(660*var(--u));border-radius:50%;background:#32271F;transition:transform 1s var(--ease)}
+.mo{position:absolute;left:0;top:0;width:calc(660*var(--u));height:calc(660*var(--u));border-radius:50%;background:#271E18;transition:transform 1s var(--ease)}
 .mg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0 var(--gap);padding:calc(200*var(--u)) var(--m) 0;flex:1;align-content:start}
 .menu h2{font-size:calc(52*var(--u));line-height:1.3}.menu h2 a{display:inline-flex;align-items:center}.ms ul{list-style:none;margin-top:calc(26*var(--u))}.ms ul.two{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column}
 .ms li a{position:relative;display:inline-block;font-size:max(15px,calc(25*var(--u)));line-height:calc(56*var(--u));letter-spacing:-.025em;color:#D9CFC4;transition:color .3s,transform .5s var(--ease)}.ms li a::before{content:"";position:absolute;left:0;top:50%;width:calc(10*var(--u));height:calc(10*var(--u));margin-top:calc(-5*var(--u));border-radius:50%;background:var(--green);transform:scale(0);transition:transform .4s var(--ease)}
