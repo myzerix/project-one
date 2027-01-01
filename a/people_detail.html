@@ -634,12 +634,14 @@ address{padding-right:calc(var(--top) + .24rem);font-size:max(12.5px,.16rem);lin
 #consult.inline .ways button{padding:calc(32*var(--p))}#consult.inline .when{gap:calc(96*var(--p))}#consult.inline .ds button{width:calc(58*var(--p));height:calc(58*var(--p));font-size:calc(28*var(--p))}#consult.inline .two{gap:calc(36*var(--p)) var(--gap)}#consult.inline .offs{justify-content:flex-start;gap:calc(56*var(--p))}
 #consult.inline .fin i{animation:pop 1s .2s var(--ease) backwards}
 
-/* 목록 머리(구성원, 업무사례): 제목과 찾기가 한 줄, 그 아래 조건이 한 줄. 줄 하나가 두 줄을 묶는다 */
-.lhd{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:0 .4rem;padding:.88rem var(--m) .52rem}
-.lhd .top2{grid-column:1/-1;padding:0;margin-bottom:.12rem;border-bottom:1px solid var(--ink)}.lhd .th{display:flex;align-items:baseline;gap:.2rem;padding-bottom:.1rem}.lhd .cnt{color:var(--sub)}.lhd .cnt b{color:var(--ink)}.lhd .qf .ln{bottom:-1px}
-.lhd .dds{display:flex;align-items:center;gap:0 .36rem}.lhd .inis{position:relative;margin-left:0;padding-left:.4rem}.lhd .inis::before{content:"";position:absolute;left:0;top:50%;width:1px;height:.16rem;margin-top:-.08rem;background:var(--hair)}
-.lhd>.dd,.lhd .tabs+.dds{grid-column:4}.lhd .tabs{grid-column:1/4;margin:0}.lhd .csub,.lhd .pch{grid-column:1/-1}.lhd .csub{padding:.08rem 0 0}.lhd .pch:not(:empty){padding-top:.1rem}
-@media (min-width:1024px) and (max-width:1279px){.lhd .tabs{gap:0 13px}.lhd .tabs+.dds{gap:0 14px;align-self:start}}
+/* 목록 머리(구성원, 업무사례): 다른 페이지와 같은 좌우 반 나눔. 구성원은 왼쪽에 제목, 설명, 찾기, 조건과 오른쪽 대표 원(전체 수), 업무사례는 왼쪽 제목과 설명, 오른쪽 찾기와 조건. 목록 바로 위 한 줄(.hl)에 초성이나 분야, 정렬 */
+.lhd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--gap);align-items:start;padding:.88rem var(--m) 0}
+.hds{margin-top:.16rem;color:var(--sub);font-size:max(15px,.2rem);line-height:1.7}.dds{display:flex;align-items:center;gap:0 .4rem;margin-top:.1rem}
+.lhd .r{padding-top:.14rem}.lhd .l .qf{margin-top:.36rem}
+.orbn{justify-self:end;margin:-.28rem .7rem 0 0;width:4.6rem;height:4.6rem;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-content:center;justify-items:center;text-align:center}
+.orbn small{font-size:max(13px,.17rem);opacity:.7}.orbn strong{display:flex;align-items:baseline;gap:.08rem;margin:.04rem 0 .1rem;font-weight:500;font-size:max(17px,.28rem)}.orbn b{font:400 1.8rem/1 "Instrument Serif",serif;letter-spacing:-.02em}.orbn p{min-height:1.5em;font-size:max(12px,.16rem);opacity:.7}.orbn em{font-style:normal;opacity:.5;margin:0 .1rem}
+.hl{display:flex;align-items:center;gap:0 .36rem;margin:.6rem 0 .44rem}.plst .hl{margin-top:.2rem}.hl .inis{margin:0 auto 0 -.1rem}.hl .tabs{margin:0 auto 0 0}.hl+.csub{margin-top:-.32rem;padding-bottom:.32rem}.hl~.pch:not(:empty){margin-top:-.2rem;padding-bottom:.32rem}
+@media (min-width:1024px) and (max-width:1279px){.hl{gap:0 20px}.hl .tabs{gap:0 11px}}
 @media (hover:hover){
  :is(.tx,.path a,.pdf a,.num,.c4 b):hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:.3em}
  .qs:hover,.pgr button:not(:disabled):not([aria-current]):hover,.inis button:not(:disabled):not([aria-pressed=true]):hover{background:var(--green);color:var(--ink)}.tg:not(:disabled):not([aria-pressed=true]):hover{background:var(--green)}.qf:hover .ln{background:var(--green);height:2px}
@@ -714,11 +716,15 @@ address{padding-right:calc(var(--top) + .24rem);font-size:max(12.5px,.16rem);lin
  .c4{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:28px}.c4 a{padding-top:14px}.c4 b{height:auto;padding:4px 0;font-size:19px;word-break:break-all}.c4 .nm{font-size:36px}.c4 :is(small,p){font-size:15px}.stps{padding-bottom:96px}
  .fnt{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:80px;padding:44px var(--m)}.fnt .num{font-size:38px}
  #consult.inline{padding:32px var(--m) 0;--p:.94px}#consult.inline .fgrid{flex-direction:column;gap:28px}#consult.inline #cside{width:auto;position:static;align-self:stretch}#consult.inline :is(#cout,#cbar){width:auto}
- .lhd{grid-template-columns:minmax(0,1fr) auto;gap:0 20px;padding:36px var(--m) 24px}.lhd .top2{display:contents}.lhd .th{grid-area:1/1;gap:10px;padding:0}.lhd .cnt{margin:0}.lhd .qf{grid-area:2/1/3/-1;margin-top:14px}.lhd .qf .ln{bottom:0}
- .lhd>.dd{grid-area:1/2;align-self:center}.lhd .dds{grid-column:1/-1;flex-wrap:wrap;gap:0 20px;margin-top:10px}.lhd .tabs{grid-column:1/-1;margin:12px calc(var(--m)*-1) 0}.lhd .tabs+.dds{grid-column:1/-1;margin-top:4px}
- .lhd .inis{order:0;grid-column:1/-1;margin:6px calc(var(--m)*-1) 0;padding-left:var(--m)}.lhd .inis::before{display:none}.lhd .dl,.lhd #dSort .dl,.lhd #dCs .dl,.lhd #dRes .dl{left:var(--m);right:var(--m);top:auto}.lhd .csub{padding:10px 0 0}.lhd .pch:not(:empty){padding:10px 0 0}
+ .lhd{grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:center;padding:36px var(--m) 0}.lhd .l,.lhd .r{display:contents}.lhd h1{grid-area:1/1;align-self:end}.hds{grid-area:2/1;align-self:start;margin-top:8px;font-size:16px;line-height:1.6}
+ .orbn{grid-area:1/2/3/3;margin:0;width:clamp(112px,27vw,210px);height:clamp(112px,27vw,210px)}.orbn small{font-size:12.5px}.orbn p{display:none}.orbn strong{margin-bottom:0}.orbn b{font-size:clamp(46px,11vw,84px)}.orbn strong{font-size:16px;gap:4px;margin:2px 0 6px}
+ .lhd .qf,.lhd .l .qf{grid-column:1/-1;margin-top:22px}.dds{grid-column:1/-1;position:relative;gap:0 20px;margin-top:6px}
+ .hl{position:relative;flex-wrap:wrap;gap:0 20px;margin:14px 0 24px}.plst .hl{flex-wrap:nowrap;gap:0;margin-top:6px}.hl .inis{order:0;flex:1 1 0;width:auto;min-width:0;margin:0 0 0 calc(var(--m)*-1);padding:0 12px 0 var(--m)}.plst .hl .inis{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}.plst .hl .dd{flex:none;padding-left:4px}
+ .hl .tabs{flex:0 0 auto;width:calc(100% + var(--m)*2);margin:0 calc(var(--m)*-1)}.hl+.csub{margin-top:-14px;padding:0 0 20px}.hl~.pch:not(:empty){margin-top:-12px;padding-bottom:20px}
+ .dds .dl,.hl .dl,.hl #dSort .dl,.hl #dCs .dl,.dds #dRes .dl{top:auto;margin-top:0}
 }
 @media (max-width:767px){
+ .orbn small{display:none}.orbn strong{margin:0}.lhd:has(.orbn) .hds br{display:none}
  .ild{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:28px}.ilc{order:-1;justify-self:start;width:min(72vw,320px);height:min(72vw,320px)}.ilt h2{font-size:26px}
  .cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 16px}.cgrid{grid-template-columns:minmax(0,1fr)}
  #consult.inline #cout{padding:0}#consult.inline #cout h3{font-size:23px}#consult.inline #cout h4{font-size:17.5px;margin-top:32px}#consult.inline #cbar{padding:28px 0 0}
@@ -1352,7 +1358,7 @@ const pg=$('#pcards');if(pg){const st={name:'',field:'',sub:'',rank:'',office:''
  const fdraw=()=>{$('.dl',D.field).innerHTML=`<div>${opt('','업무분야 전체',!st.field)}${[...F,CEN].map(f=>`<button type="button" data-f="${f}" class="${f===look?'cur':''}">${FN(f)}</button>`).join('')}</div><div>${opt(look+'|',FN(look)+' 전체',st.field===look&&!st.sub)}${(look===CEN?SITE.centers:AREAS[look]).map(s=>opt(look+'|'+s,s,st.sub===s)).join('')}</div>`};
  function draw(keep){if(!keep)n0=SZ;let L=P.map((p,i)=>i).filter(i=>ok(P[i]));if(st.sort==='name')L.sort((a,b)=>P[a][0].localeCompare(P[b][0],'ko'));const T=st.sub?[st.sub]:st.field?(st.field===CEN?SITE.centers:AREAS[st.field]):[],from=keep?pg.children.length:0;
   const H=L.slice(from,n0).map((i,k)=>man(i,k,T)).join('');if(keep)pg.insertAdjacentHTML('beforeend',H);else{pg.innerHTML=H;show(pg)}
-  $('#pcount').textContent=L.length;const m=$('#pmore');m.hidden=n0>=L.length;$('small',m).textContent=`${Math.min(n0,L.length)} / ${L.length}`;$('#pnone').hidden=!!L.length;$('#pnx').hidden=!st.name;
+  $('#pcount').textContent=L.length;{const G=[['변호사',/변호사/],['변리사',/변리사/],['고문',/고문/],['전문위원',/전문위원/]],N=G.map(()=>0);L.forEach(i=>{const k=G.findIndex(g=>g[1].test(P[i][1]));if(k>=0)N[k]++});const lb=$('#plab'),bk=$('#pbrk');if(lb)lb.textContent=L.length===P.length?'함께하는 구성원':'조건에 맞는 구성원';if(bk)bk.innerHTML=G.map((g,k)=>N[k]?g[0]+' '+N[k]:'').filter(Boolean).join('<em>|</em>')}const m=$('#pmore');m.hidden=n0>=L.length;$('small',m).textContent=`${Math.min(n0,L.length)} / ${L.length}`;$('#pnone').hidden=!!L.length;$('#pnx').hidden=!st.name;
   const has=new Set(P.filter(p=>ok(p,1)).map(p=>ini(p[0])));$('#inis').innerHTML=['',...INI].map(v=>`<button type="button" data-v="${v}" aria-pressed="${st.ini===v}"${v&&!has.has(v)?' disabled':''}>${v||'전체'}</button>`).join('');
   fdraw();$('button span',D.field).textContent=st.sub||(st.field?FN(st.field):'업무분야 전체');D.field.classList.toggle('has',!!st.field);opts(D.rank,all('직위 전체',RK),st.rank);opts(D.office,all('사무소 전체',OF),st.office);opts(D.sort,[['rank','직위순'],['name','이름순']],st.sort,0);
   const ch=[['name',st.name&&`‘${st.name}’`],['field',st.sub||FN(st.field)],['rank',st.rank],['office',st.office],['ini',st.ini&&st.ini+' 성씨']].filter(x=>x[1]);$('#pch').innerHTML=ch.map(([k,l])=>cz(k,l)).join('')+(ch.length?'<button type="button" class="tx" data-k="all">모두 지우기</button>':'');save({...st,sort:st.sort==='name'?'name':''})}
