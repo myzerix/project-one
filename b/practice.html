@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>업무분야 | 법무법인 원</title>
 <script>document.documentElement.className='js'</script>
 <style>
@@ -286,7 +287,7 @@ a:hover>.on,a:focus-visible>.on{transform:none;transform-origin:0 50%}
 
 /* 08 푸터 */
 footer{background:var(--ink);color:#fff;padding:1.2rem 1.2rem 0;height:5.7rem;font-size:max(13.5px,.16rem);letter-spacing:-.005em;line-height:1.55}
-.ft{display:flex;justify-content:space-between;height:3.33rem}.flogo svg{width:4rem;height:auto;fill:#fff;stroke:none}address{font-style:normal;color:var(--sub);margin-top:.78rem}address p+p{margin-top:.08rem}address em{margin:0 .1rem;color:var(--g6)}
+.ft{display:flex;justify-content:space-between;height:3.33rem}.flogo svg{width:4rem;height:auto;fill:#fff;stroke:none}address{font-style:normal;color:var(--sub);margin-top:.78rem}address p+p{margin-top:.08rem}footer i:not(.ln){font-style:normal;white-space:nowrap}address em{margin:0 .1rem;color:var(--g6)}
 .fm{display:flex;gap:.7rem}.fm dt{font-size:max(15px,.18rem);font-weight:600;margin-bottom:.12rem}.fm dd{margin-top:.14rem;color:var(--sub);line-height:1.55}.fm a:hover,.fb a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .fb{position:relative;display:flex;justify-content:space-between;padding-top:.36rem;color:var(--sub)}.js .fb .ln{background:#fff}.js .fb.in .ln,.fb .ln{background:#333}.fb a{margin-right:.36rem}.fb b{font-weight:400;color:#fff}.fb small{font-size:inherit}
 
@@ -549,6 +550,16 @@ footer{background:var(--ink);color:#fff;padding:1.2rem 1.2rem 0;height:5.7rem;fo
  .x-stp em{display:none}.x-stp i svg.i{margin:0 auto}#kout .x-pk h4{flex-basis:100%}.x-note{font-size:15px}.x-dnb{right:20px;width:42px;height:42px;margin-top:-54px}.x-st{display:none}#kbar .x-btn small{font-size:14px}#kbar .x-k{justify-content:space-between}
  #kbar .x-n{flex:0 0 30%}#kbar .x-n[data-edit]{flex-basis:46%}:is(.x-bring,.x-nx) li{position:relative;padding-left:42px!important}:is(.x-bring,.x-nx) .i{position:absolute;left:0;top:18px}
  #fout .x-fd{grid-template-columns:auto 1fr}#fout .x-fd .x-mt{grid-column:1/-1;margin:6px 0 0}.x-ln{flex-wrap:wrap}
+}
+/* 좁은 화면에서 줄이 나뉠 때 구분선이 줄 끝에 남지 않게, 선을 글자 묶음 앞에 두고 줄 맨 앞의 것은 잘라 낸다 */
+@media (max-width:1199px){
+ .lead p,.cc p{display:flex;flex-wrap:wrap;gap:2px 0;margin-left:-15px;clip-path:inset(0 0 0 14px)}.lead p .sep,.cc p .sep{display:none}:is(.lead,.cc) p .nb{position:relative;padding-left:15px;white-space:normal}:is(.lead,.cc) p .nb::before{content:"|";position:absolute;left:5px;color:var(--sub)}
+}
+@media (max-width:1199px) and (min-height:601px){.fphoto{position:sticky;top:0}}
+@media (max-width:359px){.flinks{gap:16px}.flinks .lk{gap:6px}.ask input,.gho{font-size:16px;letter-spacing:-.03em}}
+@media (max-width:640px){
+ address em{display:none}address :is(span,a){display:block}address p+p{margin-top:16px}address a{margin-top:2px;padding:4px 0;color:#fff;font-size:15px}address p:last-child span+em+span{margin-top:2px}
+ .fb p{display:grid;grid-template-columns:auto 1fr;gap:10px 28px}
 }
 @media (max-width:560px){.lead h3 br{display:none}}
 @media (hover:none){.way:hover::after{transform:scaleX(0)}.rows:hover .row:not(:hover){opacity:1}}
@@ -838,6 +849,12 @@ footer{background:var(--ink);color:#fff;padding:1.2rem 1.2rem 0;height:5.7rem;fo
 
 @media (max-width:1199px){.nwg a:nth-child(n){height:auto}.nw.nwg a h3{padding-right:0}.isp .nwg a b,.isp .nwg a time{display:inline-block}.isp .nwg a time{margin-left:10px}.nw.nwg a:nth-child(n)>.i{width:16px;height:16px;margin-left:8px;vertical-align:-2px}.nwg a.led:first-child{grid-column:auto;padding:0 var(--pad) 26px;display:block}.nwg a.led:first-child .im{position:relative;display:block;width:auto;height:44vw;margin:0 calc(-1*var(--pad)) 24px}.isp .ph1{height:auto}}
 .tbar .dim[aria-current]{color:var(--ink)}
+/* 모바일 목록 제목, 표, 버튼 폭 */
+@media (max-width:1199px){.nw.nwg h3{font-size:clamp(18px,2.6vw,22px);line-height:1.5}.nw.nwg a.led h3{font-size:clamp(21px,3.2vw,28px);line-height:1.45}}
+@media (max-width:640px){
+ .w3 .bt,.w3 a:first-child .bt{max-width:none}.bts .bt{max-width:none}
+ .tb.t2 table{min-width:0}.tb.t2 tr{display:block;padding:14px 0 15px;border-bottom:1px solid var(--g3)}.tb.t2 tr:first-child{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}.tb.t2 td{display:block;padding:0;border:0!important;font-size:16px}.tb.t2 td:first-child{margin-bottom:3px;font-weight:600}
+}
 
 </style>
 </head>
@@ -881,9 +898,9 @@ footer{background:var(--ink);color:#fff;padding:1.2rem 1.2rem 0;height:5.7rem;fo
 
 <footer>
  <div class="ft"><div class="fl"><a class="flogo" href="index.html" aria-label="법무법인(유) 원 처음으로"><svg viewBox="0 0 598.42 136.50" aria-hidden="true"> <path d="M26.880 69.618L26.880 60.834L17.608 60.834L17.608 68.218L0.000 68.218L0.000 51.466L3.104 51.466L3.104 57.286L14.540 57.286L14.540 51.466L17.608 51.466L17.608 58.162L26.880 58.162L26.880 49.690L29.936 49.690L29.936 69.618L26.880 69.618ZM14.540 59.818L3.104 59.818L3.104 65.698L14.540 65.698L14.540 59.818ZM4.468 86.406L4.468 72.026L7.532 72.026L7.532 76.502L26.712 76.502L26.712 72.026L29.804 72.026L29.804 86.406L4.468 86.406ZM26.712 79.034L7.536 79.034L7.536 83.886L26.712 83.886L26.712 79.034Z"/> <path d="M54.193 73.578L54.193 86.838L51.041 86.838L51.041 73.578L34.393 73.578L34.393 70.974L70.829 70.974L70.829 73.578L54.193 73.578ZM39.529 51.589L65.693 51.589L65.693 65.690L39.529 65.690L39.529 51.589ZM62.581 54.202L42.625 54.201L42.625 63.062L62.581 63.061L62.581 54.202Z"/> <path d="M101.370 69.618L101.370 60.834L92.098 60.834L92.098 68.218L74.490 68.219L74.490 51.466L77.594 51.466L77.594 57.286L89.038 57.286L89.038 51.466L92.098 51.466L92.098 58.162L101.370 58.162L101.370 49.690L104.438 49.690L104.438 69.618L101.370 69.618ZM89.038 59.818L77.590 59.818L77.590 65.698L89.038 65.698L89.038 59.818ZM78.978 86.406L78.978 72.026L82.034 72.026L82.034 76.503L101.202 76.502L101.202 72.026L104.314 72.026L104.314 86.406L78.978 86.406ZM101.202 79.034L82.026 79.034L82.026 83.886L101.202 83.886L101.202 79.034Z"/> <path d="M130.790 60.401C130.790 65.613 126.606 69.825 120.810 69.825C114.978 69.825 110.842 65.613 110.842 60.401C110.842 55.217 114.978 50.997 120.810 50.997C126.606 50.997 130.790 55.217 130.790 60.401ZM114.114 60.401C114.114 64.077 116.550 66.993 120.810 66.993C125.166 66.993 127.518 64.077 127.518 60.401C127.518 56.741 125.166 53.781 120.810 53.781C116.550 53.781 114.114 56.741 114.114 60.401ZM116.806 86.001L116.806 74.425L119.898 74.425L119.898 83.425L143.214 83.425L143.214 86.001L116.806 86.001ZM139.198 49.689L142.266 49.689L142.266 76.681L139.198 76.681L139.198 49.689Z"/> <path d="M153.917 88.448C151.265 84.348 146.929 77.508 146.929 68.300C146.929 59.139 151.265 52.256 153.917 48.164L155.997 48.163C151.773 55.556 150.033 62.055 150.033 68.300C150.033 74.555 151.773 81.092 155.997 88.447L153.917 88.448Z"/> <path d="M184.184 73.888L184.184 86.840L181.116 86.840L181.116 73.888L170.423 73.888L170.424 86.416L167.327 86.416L167.328 73.888L157.443 73.888L157.443 71.264L193.880 71.264L193.880 73.888L184.184 73.888ZM175.652 66.252C167.000 66.252 161.655 62.856 161.655 58.304C161.655 53.732 166.999 50.308 175.652 50.308C184.351 50.308 189.648 53.732 189.648 58.304C189.648 62.856 184.392 66.252 175.652 66.252ZM164.931 58.304C164.932 61.512 169.603 63.664 175.651 63.664C181.615 63.664 186.336 61.548 186.335 58.340C186.335 55.004 181.651 52.896 175.651 52.896C169.567 52.896 164.931 54.964 164.931 58.304Z"/> <path d="M204.094 68.301C204.094 77.509 199.738 84.345 197.086 88.449L195.018 88.449C199.242 81.093 200.982 74.557 200.982 68.301C200.982 62.057 199.242 55.557 195.018 48.165L197.086 48.165C199.738 52.257 204.094 59.149 204.094 68.301Z"/> <path d="M302.727 77.612L317.907 77.612L317.907 13.996L302.727 13.996L302.727 43.808L288.291 43.808L288.291 58.988L302.727 58.988L302.727 77.612ZM283.147 121.308L283.147 95.876L267.967 95.876L267.967 136.5L318.659 136.5L318.659 121.308L283.147 121.308ZM285.995 58.624L229.403 58.624L229.403 73.804L250.479 73.804L250.479 95.088L265.671 95.088L265.671 73.804L285.995 73.804L285.995 58.624ZM258.947 52.764C273.523 52.764 285.335 40.960 285.335 26.392C285.335 11.832 273.523 -0.000 258.947 0.000C244.367 -0.000 232.563 11.832 232.563 26.392C232.563 40.960 244.367 52.764 258.947 52.764ZM258.335 15.124C264.259 15.124 269.095 19.940 269.095 25.884C269.095 31.828 264.259 36.632 258.335 36.632C252.391 36.632 247.567 31.828 247.567 25.884C247.567 19.940 252.391 15.124 258.335 15.124Z"/> <path d="M343.980 69.410a36.992 36.992 0 1 1 73.983 0a36.992 36.992 0 1 1 -73.983 0ZM366.009 69.410a14.963 14.963 0 1 0 29.926 0a14.963 14.963 0 1 0 -29.926 0Z"/> <path d="M434.207 69.410a36.992 36.992 0 1 1 73.983 0a36.992 36.992 0 1 1 -73.983 0ZM455.403 69.410a15.795 15.795 0 1 0 31.591 0a15.795 15.795 0 1 0 -31.591 0Z"/> <circle cx="471.198" cy="69.410" r="14.131"/> <path d="M524.433 69.410a36.992 36.992 0 1 1 73.983 0a36.992 36.992 0 1 1 -73.983 0ZM546.462 69.410a14.963 14.963 0 1 0 29.926 0a14.963 14.963 0 1 0 -29.926 0Z"/> </svg></a>
-  <address><p>서울 본사&nbsp; 서울특별시 강남구 강남대로 308 랜드마크타워 8F, 11F<em>|</em>02-3019-3900</p><p>제주 분사무소&nbsp; 제주특별자치도 제주시 중앙로 316-1, 3층<em>|</em>064-756-5060</p><p>광고책임변호사 이영주<em>|</em>통신판매업 신고번호 제2026-서울강남-06882호</p></address></div>
+  <address><p><span>서울 본사&nbsp; 서울특별시 강남구 강남대로 308 <i>랜드마크타워 8F, 11F</i></span><em>|</em><a href="tel:02-3019-3900">02-3019-3900</a></p><p><span>제주 분사무소&nbsp; 제주특별자치도 제주시 <i>중앙로 316-1, 3층</i></span><em>|</em><a href="tel:064-756-5060">064-756-5060</a></p><p><span>광고책임변호사 이영주</span><em>|</em><span>통신판매업 신고번호 <i>제2026-서울강남-06882호</i></span></p></address></div>
   <div class="fm"><dl><dt>법인소개</dt><dd><a href="about.html#greet">인사말과 비전</a></dd><dd><a href="about.html#history">연혁</a></dd><dd><a href="about.html#awards">수상</a></dd><dd><a href="about.html#pro">공익 활동</a></dd><dd><a href="about.html#news">법인 소식</a></dd><dd><a href="#" data-consult="info">오시는 길</a></dd></dl><dl><dt>업무분야</dt><dd><a href="practice.html">전체 분야</a></dd><dd><a href="practice.html#centers">전문센터</a></dd><dd><a href="cases.html">업무사례</a></dd></dl><dl><dt>구성원</dt><dd><a href="people.html">변호사</a></dd><dd><a href="people.html">컨설턴트</a></dd><dd><a href="people.html">어드바이저</a></dd></dl><dl><dt>인사이트</dt><dd><a href="insight.html#kind=칼럼">칼럼</a></dd><dd><a href="insight.html#kind=뉴스레터">뉴스레터</a></dd><dd><a href="insight.html#kind=언론보도">언론보도</a></dd><dd><a href="insight.html#kind=세미나">세미나</a></dd></dl><dl><dt>상담 문의</dt><dd><a href="contact.html">상담 방법</a></dd><dd><a href="contact_book.html">상담 예약</a></dd><dd><a href="contact_ask.html">일반 문의</a></dd><dd><a href="#">채용</a></dd></dl></div></div>
- <div class="fb rv"><i class="ln h top"></i><p><a href="#"><b>개인정보처리방침</b></a><a href="#">면책공고</a><a href="#">이메일무단수집거부</a><a href="#">사이트맵</a></p><small>Copyright © 법무법인(유) 원. All Rights Reserved.</small></div>
+ <div class="fb rv"><i class="ln h top"></i><p><a href="#"><b>개인정보처리방침</b></a><a href="#">면책공고</a><a href="#">이메일무단수집거부</a><a href="#">사이트맵</a></p><small><i>Copyright © 법무법인(유) 원.</i> <i>All Rights Reserved.</i></small></div>
 </footer>
 
 <!-- 플로팅 버튼: KV를 지나면 바닥선이 그어지고 두 칸이 열린다. 상담 문의에 닿으면 상담 칸이 접히고 TOP만 남는다 -->
